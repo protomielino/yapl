@@ -1,0 +1,55 @@
+name: Linux build
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            build-essential \
+            cmake \
+            git \
+            libasound2-dev \
+            libgl1-mesa-dev \
+            libglu1-mesa-dev \
+            libxcursor-dev \
+            libxi-dev \
+            libxinerama-dev \
+            libxrandr-dev \
+            libx11-dev
+
+      - name: Build Raylib
+        run: |
+          git clone --depth 1 --branch 5.5 https://github.com/raysan5/raylib.git "$RUNNER_TEMP/raylib"
+          cmake -S "$RUNNER_TEMP/raylib" -B "$RUNNER_TEMP/raylib/build" \
+            -DBUILD_EXAMPLES=OFF \
+            -DBUILD_SHARED_LIBS=OFF \
+            -DCMAKE_BUILD_TYPE=Release
+          sudo cmake --install "$RUNNER_TEMP/raylib/build"
+          sudo ldconfig
+
+      - name: Build yapl
+        run: make
+
+      - name: Verify executable
+        run: test -x ./yapl
+
+      - name: Upload Linux executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: yapl-linux-x86_64
+          path: ./yapl
+          if-no-files-found: error
+          retention-days: 14
