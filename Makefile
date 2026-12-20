@@ -1,6 +1,6 @@
 CC      = gcc
 CFLAGS  = -Wall -Wextra -O2
-LDLIBS  = -lm -lraylib
+LDLIBS  = -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
 SRC = main.c maths.c sim.c grid.c kd.c qt.c
 

@@ -5,7 +5,7 @@
 #include <time.h>
 
 #include <raylib.h>
-#define RAYMATH_IMPLEMENTATION
+//#define RAYMATH_IMPLEMENTATION
 #include <raymath.h>
 
 #include "maths.h"
@@ -517,7 +517,7 @@ int main(int argc, char *argv[])
         }
     }
 
-    rand_seed((unsigned)clock());
+    rand_seed(0/*(unsigned)clock()*/);
     frameCounter = 0;
 
     show_help = false;
@@ -534,7 +534,7 @@ int main(int argc, char *argv[])
     initHUD();
 
     InitWindow(WIDTH, HEIGHT, "Particle Life");
-    SetTargetFPS(30);
+//    SetTargetFPS(30);
 
     while (!WindowShouldClose())
     {
